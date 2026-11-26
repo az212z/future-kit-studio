@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#144131" />
+    <title>فيوتشر كيت | مطابخ على مقاس حياتك في الرياض</title>
+    <meta
+      name="description"
+      content="اكتشف عالم فيوتشر كيت للمطابخ في الرياض. استلهم تصميمك، تعرّف على الخامات، وجهّز تصور مطبخك مع مخطّط تفاعلي سهل."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_SA" />
+    <meta property="og:title" content="فيوتشر كيت — مطبخك، على مقاس حياتك" />
+    <meta
+      property="og:description"
+      content="تفاصيل مدروسة. خامات تختارها. ومساحة تشبهك."
+    />
+    <meta
+      property="og:image"
+      content="https://az212z.github.io/future-kit-studio/assets/hero.webp"
+    />
+    <link rel="canonical" href="https://az212z.github.io/future-kit-studio/" />
+    <meta
+      property="og:url"
+      content="https://az212z.github.io/future-kit-studio/"
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="assets/arabic.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="planner.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="فيوتشر كيت، الرئيسية"
+        ><img
+          src="assets/logo.webp"
+          width="170"
+          height="67"
+          alt="فيوتشر كيت FUTURE KIT"
+      /></a>
+      <nav id="navigation" aria-label="التنقل الرئيسي">
+        <a href="#collection">المطابخ</a
+        ><a href="#materials">الخامات والتفاصيل</a
+        ><a href="#services">رحلتك معنا</a><a href="#about">عن فيوتشر كيت</a>
+      </nav>
+      <div class="header-actions">
+        <button class="button small" data-planner>
+          ابدأ مشروعك
+          <span class="mini-plus" aria-hidden="true">+</span></button
+        ><button
+          class="menu-button"
+          id="menuToggle"
+          aria-label="فتح القائمة"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="heroTitle">
+        <picture
+          ><source media="(max-width: 640px)" srcset="assets/hero-small.webp" />
+          <img
+            class="hero-photo"
+            src="assets/hero.webp"
+            width="1800"
+            height="794"
+            fetchpriority="high"
+            alt="مطبخ معاصر بجزيرة رخامية وخزائن خشبية دافئة"
+        /></picture>
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <div class="hero-location">
+            <span class="line"></span> مطابخ تُصمَّم حولك · الرياض
+          </div>
+          <h1 id="heroTitle">مطبخك،<br />على مقاس حياتك.</h1>
+          <p>
+            للقهوة الأولى. للوصفات المفضّلة. وللأحاديث التي تطول.<br />مساحة
+            تشبه ذوقك، وتفاصيل تسهّل يومك.
+          </p>
+          <div class="hero-buttons">
+            <button class="button cream" data-planner>
+              صمّم فكرتك معنا
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m16 3 5 5-12 12-6 1 1-6Z M13 6l5 5" />
+              </svg></button
+            ><a class="text-link light" href="#collection">استكشف المطابخ</a>
+          </div>
+        </div>
+        <div class="hero-footer">
+          <span>جمال تعيشه. كل يوم.</span
+          ><a href="#collection" aria-label="انتقل لاستكشاف التصاميم"
+            ><span class="scroll-line"></span> اكتشف المزيد</a
+          >
+        </div>
+      </section>
+      <div class="value-strip">
+        <span
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 7h18v10H3z M7 7v4 M11 7v3 M15 7v4 M19 7v3" /></svg
+          >تفاصيل على مقاس مساحتك</span
+        ><span
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m12 3 9 5-9 5-9-5Z m-9 9 9 5 9-5 m-18 5 9 5 9-5" /></svg
+          >خامات تناسب أسلوب حياتك</span
+        ><span
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m4 12 5 5L20 6 M21 13v7H3V4h11" /></svg
+          >من الفكرة إلى آخر تفصيلة</span
+        >
+      </div>
+      <section class="collection section" id="collection">
+        <div class="section-top">
+          <div>
+            <p class="eyebrow">مساحات تلهمك</p>
+            <h2>لكل بيت، مطبخه.</h2>
+          </div>
+          <p class="section-intro">
+            خطوط هادئة، خامات دافئة، وحلول تستثمر المساحة.<br />اكتشف الأقرب لك،
+            واجعله بداية لفكرتك.
+          </p>
+        </div>
+        <div class="collection-bar">
+          <div class="filters" role="group" aria-label="تصفية التصاميم">
+            <button class="filter active" data-filter="all" aria-pressed="true">
+              كل التصاميم</button
+            ><button class="filter" data-filter="warm" aria-pressed="false">
+              دفء الخشب</button
+            ><button class="filter" data-filter="light" aria-pressed="false">
+              درجات فاتحة</button
+            ><button class="filter" data-filter="dark" aria-pressed="false">
+              تباين جريء
+            </button>
+          </div>
+          <button
+            class="favorites-toggle"
+            id="favoritesToggle"
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 20S3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12Z"
+              /></svg
+            >محفوظاتك <span id="favoriteCount">0</span>
+          </button>
+        </div>
+        <div class="kitchen-grid" id="kitchenGrid">
+          <article class="kitchen-card" data-category="warm" data-id="warm">
+            <div class="card-image">
+              <button
+                class="image-open"
+                data-detail="warm"
+                aria-label="عرض تفاصيل تصميم دفء الجوز"
+              >
+                <img
+                  src="assets/kitchen-warm.webp"
+                  alt="تصميم مطبخ بخزائن خشبية وجزيرة حجرية"
+                  width="800"
+                  height="1000"
+                  loading="lazy"
+                /></button
+              ><button
+                class="save-button"
+                data-save="warm"
+                aria-label="حفظ تصميم دفء الجوز"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 20S3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12Z"
+                  />
+                </svg></button
+              ><span class="image-tag">دفء الخشب</span>
+            </div>
+            <div class="card-caption">
+              <div>
+                <h3><button data-detail="warm">دفء الجوز</button></h3>
+                <p>طابع طبيعي. حضور لا يبهت.</p>
+              </div>
+              <button
+                class="circle-button"
+                data-detail="warm"
+                aria-label="تفاصيل دفء الجوز"
+              >
+                +
+              </button>
+            </div>
+          </article>
+          <article class="kitchen-card" data-category="light" data-id="light">
+            <div class="card-image">
+              <button
+                class="image-open"
+                data-detail="light"
+                aria-label="عرض تفاصيل تصميم ضوء الصباح"
+              >
+                <img
+                  src="assets/kitchen-light.webp"
+                  alt="مطبخ فاتح مع سطح رخامي وإضاءة طبيعية"
+                  width="800"
+                  height="1000"
+                  loading="lazy"
+                /></button
+              ><button
+                class="save-button"
+                data-save="light"
+                aria-label="حفظ تصميم ضوء الصباح"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 20S3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12Z"
+                  />
+                </svg></button
+              ><span class="image-tag">درجات فاتحة</span>
+            </div>
+            <div class="card-caption">
+              <div>
+                <h3><button data-detail="light">ضوء الصباح</button></h3>
+                <p>مساحة تتّسع للنور ولتفاصيلك.</p>
+              </div>
+              <button
+                class="circle-button"
+                data-detail="light"
+                aria-label="تفاصيل ضوء الصباح"
+              >
+                +
+              </button>
+            </div>
+          </article>
+          <article class="kitchen-card" data-category="dark" data-id="dark">
+            <div class="card-image">
+              <button
+                class="image-open"
+                data-detail="dark"
+                aria-label="عرض تفاصيل تصميم توازن معاصر"
+              >
+                <img
+                  src="assets/kitchen-dark.webp"
+                  alt="مطبخ معاصر يجمع الخامات الداكنة والحجر"
+                  width="800"
+                  height="1000"
+                  loading="lazy"
+                /></button
+              ><button
+                class="save-button"
+                data-save="dark"
+                aria-label="حفظ تصميم توازن معاصر"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 20S3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12Z"
+                  />
+                </svg></button
+              ><span class="image-tag">تباين جريء</span>
+            </div>
+            <div class="card-caption">
+              <div>
+                <h3><button data-detail="dark">توازن معاصر</button></h3>
+                <p>شخصية واضحة، وخطوط متزنة.</p>
+              </div>
+              <button
+                class="circle-button"
+                data-detail="dark"
+                aria-label="تفاصيل توازن معاصر"
+              >
+                +
+              </button>
+            </div>
+          </article>
+        </div>
+        <p id="emptyFavorites" class="empty-state" hidden>
+          لا توجد تصاميم هنا بعد. احفظ ما يعجبك بالضغط على القلب، أو جرّب
+          تصنيفًا آخر.
+        </p>
+        <p class="gallery-note">
+          صور للاستلهام وتوضيح الاتجاهات التصميمية، وليست توثيقًا لمشاريع منفّذة
+          من فيوتشر كيت.
+        </p>
+      </section>
+      <section id="materials" class="materials section">
+        <div class="material-visual">
+          <img
+            id="materialImage"
+            src="assets/kitchen-warm.webp"
+            alt="إلهام لخزائن بدرجات الخشب الدافئة"
+            width="900"
+            height="1000"
+            loading="lazy"
+          />
+          <div class="material-label">
+            <span>الفخامة في التفاصيل</span
+            ><span lang="en" dir="ltr">Considered. Crafted. Yours.</span>
+          </div>
+        </div>
+        <div class="material-copy">
+          <p class="eyebrow">ملمس. لون. إحساس.</p>
+          <h2>التفاصيل الصغيرة،<br />تصنع الفرق الكبير.</h2>
+          <p>
+            ابدأ بالخامة التي تحبها، ثم ابنِ حولها بقية التفاصيل. لون الواجهة،
+            ملمس السطح، والمقبض الذي تستخدمه كل يوم.
+          </p>
+          <div
+            class="swatches"
+            role="group"
+            aria-label="استكشاف اتجاهات الخامات"
+          >
+            <button
+              class="swatch selected"
+              style="--swatch: #72513b"
+              data-material="walnut"
+              aria-label="خشبي دافئ"
+              aria-pressed="true"
+            ></button
+            ><button
+              class="swatch"
+              style="--swatch: #dfd9cd"
+              data-material="cream"
+              aria-label="كريمي هادئ"
+              aria-pressed="false"
+            ></button
+            ><button
+              class="swatch"
+              style="--swatch: #353d37"
+              data-material="graphite"
+              aria-label="داكن معاصر"
+              aria-pressed="false"
+            ></button>
+          </div>
+          <div class="material-description" aria-live="polite">
+            <h3 id="materialTitle">خشبي دافئ</h3>
+            <p id="materialText">
+              درجات مستوحاة من الجوز، تتناغم مع الأسطح الفاتحة والتفاصيل
+              المعدنية. اختيار لمن يحب الحضور الطبيعي في بيته.
+            </p>
+          </div>
+          <p class="material-note">
+            الألوان على الشاشة تقريبية؛ تُعتمد الخامة النهائية بعد معاينة
+            العيّنة.
+          </p>
+          <button class="text-link" data-planner>
+            ضمّن اختياراتك في مخطّط المطبخ <span aria-hidden="true">+</span>
+          </button>
+        </div>
+      </section>
+      <section class="services section" id="services">
+        <div class="section-top">
+          <div>
+            <p class="eyebrow">رحلة واضحة، من أول فكرة</p>
+            <h2>نبدأ بما تحتاجه أنت.</h2>
+          </div>
+          <p class="section-intro">
+            المطبخ الجيد يبدأ بالأسئلة الصحيحة.<br />وهذه الخطوات تساعدك على
+            تجهيز مشروعك.
+          </p>
+        </div>
+        <div class="steps">
+          <article>
+            <span class="step-no">01</span>
+            <h3>نفهم يومك</h3>
+            <p>
+              كيف تطبخ؟ ماذا تحتاج أن تخزّن؟ نبدأ باحتياجاتك والستايل الذي ترتاح
+              له.
+            </p>
+          </article>
+          <article>
+            <span class="step-no">02</span>
+            <h3>نقرأ المساحة</h3>
+            <p>
+              المقاسات، النوافذ، ومواقع التمديدات. كل تفصيلة تؤثر في توزيع
+              مطبخك.
+            </p>
+          </article>
+          <article>
+            <span class="step-no">03</span>
+            <h3>نختار التفاصيل</h3>
+            <p>توزيع عملي، خامات متناسقة، وإكسسوارات تخدم استخدامك اليومي.</p>
+          </article>
+          <article>
+            <span class="step-no">04</span>
+            <h3>نجهّز للتنفيذ</h3>
+            <p>
+              اعتماد التصميم والمواصفات وعرض السعر والجدول الزمني قبل بدء العمل.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section
+        class="planner-banner section"
+        aria-labelledby="bannerPlannerTitle"
+      >
+        <div class="planner-pitch">
+          <p class="eyebrow">خذ الخطوة الأولى</p>
+          <h2 id="bannerPlannerTitle">فكرتك تستحق<br />مساحة على الورق.</h2>
+          <p>
+            اختر التوزيع، أضف مقاساتك، وحدّد ذوقك.<br />مخطّط المطبخ يجمع أفكارك
+            في ملخص تحفظه وتشاركه.
+          </p>
+          <button class="button cream" data-planner>
+            ابدأ مخطّط مطبخك <span aria-hidden="true">+</span></button
+          ><span class="planner-footnote"
+            >بلا تسجيل · يمكنك العودة إلى اختياراتك لاحقًا</span
+          >
+        </div>
+        <div class="blueprint" aria-hidden="true">
+          <div class="blueprint-top">
+            تصوّر أولي لمساحتك <span dir="ltr">4.20 × 3.60 m</span>
+          </div>
+          <svg viewBox="0 0 560 330">
+            <defs>
+              <pattern
+                id="grid"
+                width="20"
+                height="20"
+                patternUnits="userSpaceOnUse"
+              >
+                <path
+                  d="M20 0H0V20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width=".4"
+                />
+              </pattern>
+            </defs>
+            <rect
+              x="0"
+              y="0"
+              width="560"
+              height="330"
+              fill="url(#grid)"
+              opacity=".2"
+            />
+            <g stroke="currentColor" fill="none" stroke-width="1.5">
+              <path d="M80 280V60h400v220H355 M80 280h130" />
+              <path d="M85 65h390v55H140v155H85Z" />
+              <path
+                d="M200 65v55m65-55v55m65-55v55m65-55v55M85 175h55m-55 50h55"
+              />
+              <rect x="230" y="190" width="160" height="65" rx="2" />
+              <rect x="278" y="78" width="39" height="28" rx="5" />
+              <circle cx="170" cy="80" r="8" />
+              <circle cx="170" cy="104" r="8" />
+              <circle cx="188" cy="81" r="5" />
+              <circle cx="188" cy="102" r="5" />
+              <path d="M210 280v-65a65 65 0 0 1 65 65" stroke-dasharray="4 4" />
+              <path
+                d="M80 35h400m-400-6v12m400-12v12M510 60v220m-6-220h12m-12 220h12"
+                opacity=".5"
+              />
+            </g>
+            <g fill="currentColor">
+              <rect x="245" y="264" width="28" height="20" rx="8" />
+              <rect x="293" y="264" width="28" height="20" rx="8" />
+              <rect x="341" y="264" width="28" height="20" rx="8" />
+            </g>
+          </svg>
+          <div class="blueprint-bottom">
+            <span>توزيع يناسبك</span><span>خامات من اختيارك</span
+            ><span>ملخص قابل للتنزيل</span>
+          </div>
+        </div>
+      </section>
+      <section class="about section" id="about">
+        <div>
+          <p class="eyebrow">فيوتشر كيت · الرياض</p>
+          <h2>مطبخ يُشبهك.<br />لا يُشبه أي مطبخ.</h2>
+        </div>
+        <div class="about-copy">
+          <p>
+            المطبخ جزء من البيت نعيش فيه أكثر مما نتوقع. لذلك، نؤمن أن جماله
+            يبدأ من راحة استخدامه: مساحة تحضير كافية، تخزين في مكانه، وتفاصيل
+            تختارها لأنك تحبها.
+          </p>
+          <p>
+            في فيوتشر كيت، نضع أسلوب حياتك في قلب الفكرة. لتصنع مطبخًا ينسجم مع
+            بيتك، ويستوعب يومك.
+          </p>
+          <span class="signature" lang="en">Future Kit</span>
+        </div>
+      </section>
+      <section class="faq section" id="faq">
+        <div>
+          <p class="eyebrow">قبل أن تبدأ</p>
+          <h2>أسئلة في محلّها.</h2>
+          <p>خطوة أوضح نحو مطبخك الجديد.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>ما الذي أحتاجه لتجهيز طلب تصميم؟</summary>
+            <p>
+              ابدأ بأبعاد المساحة التقريبية، وصور للمكان، ومواقع الأبواب
+              والنوافذ والتمديدات. أضف صور التصاميم التي تعجبك وميزانية مبدئية
+              إن توفرت. المخطّط التفاعلي يساعدك على ترتيب هذه المعلومات.
+            </p>
+          </details>
+          <details>
+            <summary>هل يمكنني معرفة السعر من الموقع؟</summary>
+            <p>
+              السعر يعتمد على المقاسات والخامات والإكسسوارات والأجهزة ونطاق
+              التركيب. لا نعطي رقمًا تقديريًا قد يضللك؛ يُحدَّد عرض السعر بعد
+              مراجعة احتياجاتك ومواصفات المشروع.
+            </p>
+          </details>
+          <details>
+            <summary>كيف أختار توزيع المطبخ المناسب؟</summary>
+            <p>
+              شكل الغرفة ومواقع الأبواب والتمديدات تحدد الخيارات الممكنة.
+              المخطّط يعرض توجيهات أولية بحسب اختياراتك، ويظل القياس الميداني
+              ومراجعة المصمم ضروريين قبل اعتماد التوزيع.
+            </p>
+          </details>
+          <details>
+            <summary>هل الصور المعروضة مشاريع منفّذة؟</summary>
+            <p>
+              الصور الحالية مراجع بصرية للاستلهام، وليست معرض أعمال منفّذة
+              لفيوتشر كيت. يمكنك حفظ الاتجاه الذي يعجبك واستخدامه عند مناقشة
+              تصميم مطبخك.
+            </p>
+          </details>
+          <details>
+            <summary>هل يُرسل المخطّط طلبي إلى المحل؟</summary>
+            <p>
+              المخطّط يحفظ اختياراتك على جهازك ويتيح تنزيل ملخص نصي. لا يرسل
+              طلبًا أو يحجز موعدًا تلقائيًا. يمكنك مشاركة الملخص مع المحل عبر
+              قناة التواصل المعتمدة عند توفرها.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="closing section">
+        <div>
+          <p>كل مطبخ جميل، بدأ بفكرة.</p>
+          <h2>خلّنا نبدأ بفكرتك.</h2>
+        </div>
+        <button class="button" data-planner>
+          جهّز طلب الاستشارة <span aria-hidden="true">+</span>
+        </button>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand" href="#" aria-label="العودة للرئيسية"
+          ><img src="assets/logo.webp" width="180" height="71" alt="فيوتشر كيت"
+        /></a>
+        <p>مساحات مدروسة. تفاصيل تعيش معك.</p>
+        <nav aria-label="روابط أسفل الصفحة">
+          <a href="#collection">المطابخ</a><a href="#materials">الخامات</a
+          ><a href="#faq">الأسئلة الشائعة</a
+          ><button id="privacyOpen">الخصوصية</button>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span
+          >© <span id="year">2026</span> فيوتشر كيت. جميع الحقوق محفوظة.</span
+        ><span>الرياض، المملكة العربية السعودية</span>
+      </div>
+    </footer>
+    <dialog id="plannerDialog" class="planner-dialog" aria-label="مخطّط مطبخك">
+      <button class="dialog-close" data-close-dialog aria-label="إغلاق المخطّط">
+        ×
+      </button>
+      <div id="plannerRoot"></div>
+    </dialog>
+    <dialog
+      id="detailDialog"
+      class="detail-dialog"
+      aria-labelledby="detailTitle"
+    >
+      <button
+        class="dialog-close"
+        data-close-dialog
+        aria-label="إغلاق التفاصيل"
+      >
+        ×</button
+      ><img id="detailImage" src="assets/kitchen-warm.webp" alt="" />
+      <div class="detail-copy">
+        <p class="eyebrow">إلهام لمطبخك</p>
+        <h2 id="detailTitle"></h2>
+        <p id="detailDescription"></p>
+        <p class="gallery-note">مرجع بصري للاستلهام، وليس مشروعًا منفذًا.</p>
+        <button class="button" id="detailPlanner">ابدأ تصوّر مطبخك</button>
+      </div>
+    </dialog>
+    <dialog
+      id="privacyDialog"
+      class="privacy-dialog"
+      aria-labelledby="privacyTitle"
+    >
+      <button
+        class="dialog-close"
+        data-close-dialog
+        aria-label="إغلاق الخصوصية"
+      >
+        ×
+      </button>
+      <h2 id="privacyTitle">خصوصيتك</h2>
+      <p>
+        تُحفظ تفضيلاتك وتصاميمك المفضلة وبيانات المخطّط في متصفحك على هذا الجهاز
+        فقط. لا يرسل الموقع هذه الاختيارات إلى فيوتشر كيت، ولا يستخدم أدوات
+        تحليلات أو ملفات تتبع إعلانية.
+      </p>
+      <p>
+        عند زيارة الموقع، تتولى خدمة الاستضافة GitHub Pages معالجة بيانات
+        الاتصال اللازمة لتقديم الصفحة وفق سياسة GitHub. تنزيل الملخص يحفظ نسخة
+        على جهازك، وأنت تختار مع من تشاركها.
+      </p>
+      <button class="button" id="clearData">مسح اختياراتي المحفوظة</button>
+      <p id="privacyStatus" role="status"></p>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
