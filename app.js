@@ -1,26 +1,8 @@
+import { designs } from "./projects.js?v=5";
+import { siteConfig } from "./config.js?v=5";
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const key = "future-kit-favorites";
-const designs = {
-  warm: {
-    title: "دفء الجوز",
-    image: "assets/kitchen-warm.webp",
-    description:
-      "تكوين يجمع الواجهات الخشبية والأسطح الحجرية الفاتحة مع إضاءة تبرز ملمس الخامة وتوازن درجاتها",
-  },
-  light: {
-    title: "ضوء الصباح",
-    image: "assets/kitchen-light.webp",
-    description:
-      "درجات فاتحة وخطوط متصلة تمنح المساحة هدوءًا بصريًا وتبرز تناسق الواجهات مع العروق الحجرية والتفاصيل المعدنية",
-  },
-  dark: {
-    title: "توازن معاصر",
-    image: "assets/kitchen-dark.webp",
-    description:
-      "تباين مدروس بين الواجهات الداكنة والعروق الحجرية تكمّله إضاءة موجّهة توضح أسطح العمل وتمنح التصميم حضورًا متزنًا",
-  },
-};
 let saved;
 try {
   const value = JSON.parse(localStorage.getItem(key) || "[]");
@@ -34,7 +16,9 @@ try {
 }
 let filter = "all",
   onlySaved = false,
-  toastTimer;
+  toastTimer,
+  currentProject = "warm";
+const projectIds = Object.keys(designs);
 function toast(message) {
   $("#toast").textContent = message;
   $("#toast").classList.add("visible");
@@ -59,23 +43,32 @@ function renderGallery() {
   });
   $("#favoriteCount").textContent = saved.size;
   $("#emptyFavorites").hidden = count > 0;
+  $("#galleryCount").textContent =
+    `${count} من ${projectIds.length} تصاميم للاستلهام`;
+  $("#detailSave").setAttribute("aria-pressed", saved.has(currentProject));
+  $("#detailSave span").textContent = saved.has(currentProject)
+    ? "إلغاء الحفظ"
+    : "حفظ التصميم";
+}
+function toggleFavorite(id) {
+  saved.has(id) ? saved.delete(id) : saved.add(id);
+  try {
+    localStorage.setItem(key, JSON.stringify([...saved]));
+    toast(
+      saved.has(id)
+        ? "أُضيف التصميم إلى محفوظاتك"
+        : "أُزيل التصميم من محفوظاتك",
+    );
+  } catch {
+    toast("تغيرت اختياراتك لهذه الزيارة الحفظ غير متاح في المتصفح");
+  }
+  renderGallery();
 }
 $$("[data-save]").forEach((button) =>
-  button.addEventListener("click", () => {
-    const id = button.dataset.save;
-    saved.has(id) ? saved.delete(id) : saved.add(id);
-    try {
-      localStorage.setItem(key, JSON.stringify([...saved]));
-      toast(
-        saved.has(id)
-          ? "أُضيف التصميم إلى محفوظاتك"
-          : "أُزيل التصميم من محفوظاتك",
-      );
-    } catch {
-      toast("تغيرت اختياراتك لهذه الزيارة الحفظ غير متاح في المتصفح");
-    }
-    renderGallery();
-  }),
+  button.addEventListener("click", () => toggleFavorite(button.dataset.save)),
+);
+$("#detailSave").addEventListener("click", () =>
+  toggleFavorite(currentProject),
 );
 $$("[data-filter]").forEach((button) =>
   button.addEventListener("click", () => {
@@ -128,14 +121,60 @@ $$("dialog").forEach((dialog) =>
     }
   }),
 );
+function showProject(id, open = true) {
+  currentProject = id;
+  const d = designs[id];
+  $("#detailTitle").textContent = d.title;
+  $("#detailDescription").textContent = d.description;
+  $("#detailImage").src = d.image;
+  $("#detailImage").alt = d.alt;
+  $("#detailMood").textContent = d.mood;
+  $("#detailColors").textContent = d.colors;
+  $("#detailFeature").textContent = d.detail;
+  $("#projectPosition").textContent =
+    `${projectIds.indexOf(id) + 1} من ${projectIds.length}`;
+  renderGallery();
+  if (open) $("#detailDialog").showModal();
+  $("#detailDialog").scrollTo({ top: 0 });
+}
 $$("[data-detail]").forEach((button) =>
+  button.addEventListener("click", () => showProject(button.dataset.detail)),
+);
+function navigateProject(delta) {
+  const i =
+    (projectIds.indexOf(currentProject) + delta + projectIds.length) %
+    projectIds.length;
+  showProject(projectIds[i], false);
+  $("#detailTitle").focus({ preventScroll: true });
+}
+$("#previousProject").addEventListener("click", () => navigateProject(-1));
+$("#nextProject").addEventListener("click", () => navigateProject(1));
+$("#expandPhoto").addEventListener("click", () => {
+  const d = designs[currentProject];
+  $("#fullPhoto").src = d.image;
+  $("#fullPhoto").alt = d.alt;
+  $("#photoDialog").showModal();
+});
+const whatsappNumber = String(siteConfig.whatsappNumber || "").replace(
+  /[+\s-]/g,
+  "",
+);
+const whatsappReady = /^[1-9]\d{7,14}$/.test(whatsappNumber);
+$$("[data-wa-soon]").forEach((label) => (label.hidden = whatsappReady));
+$$("[data-whatsapp]").forEach((button) =>
   button.addEventListener("click", () => {
-    const d = designs[button.dataset.detail];
-    $("#detailTitle").textContent = d.title;
-    $("#detailDescription").textContent = d.description;
-    $("#detailImage").src = d.image;
-    $("#detailImage").alt = d.title;
-    $("#detailDialog").showModal();
+    if (!whatsappReady) {
+      $("#whatsappDialog").showModal();
+      return;
+    }
+    const message = $("#detailDialog").open
+      ? `السلام عليكم أرغب بالاستفسار عن تصميم ${designs[currentProject].title}`
+      : "السلام عليكم أرغب بالاستفسار عن مطابخ فيوتشر كيت";
+    window.open(
+      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
   }),
 );
 const materials = {

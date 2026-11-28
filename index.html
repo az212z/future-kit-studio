@@ -43,8 +43,8 @@
       type="font/ttf"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=4" />
-    <script type="module" src="app.js?v=4"></script>
+    <link rel="stylesheet" href="styles.css?v=5" />
+    <script type="module" src="app.js?v=5"></script>
   </head>
   <body>
     <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -126,12 +126,12 @@
       <section class="collection section" id="collection">
         <div class="section-top">
           <div>
-            <p class="eyebrow">اتجاهات التصميم</p>
-            <h2>ملامح مطبخك القادم</h2>
+            <p class="eyebrow">معرض التصاميم</p>
+            <h2>مساحات تستحق التأمل</h2>
           </div>
           <p class="section-intro">
-            درجات خشبية دافئة وألوان هادئة وتباينات معاصرة<br />اختر الطابع
-            الأقرب إلى ذوقك وإلى هوية منزلك
+            مجموعة مختارة من المراجع التصميمية للمطابخ<br />استكشف الصور
+            والتفاصيل واحفظ ما يلهم مشروعك
           </p>
         </div>
         <div class="collection-bar">
@@ -158,6 +158,9 @@
             >محفوظاتك <span id="favoriteCount">0</span>
           </button>
         </div>
+        <p id="galleryCount" class="gallery-count" role="status">
+          6 تصاميم للاستلهام
+        </p>
         <div class="kitchen-grid" id="kitchenGrid">
           <article class="kitchen-card" data-category="warm" data-id="warm">
             <div class="card-image">
@@ -168,8 +171,8 @@
               >
                 <img
                   src="assets/kitchen-warm.webp"
-                  alt="تصميم مطبخ بخزائن خشبية وجزيرة حجرية"
-                  width="800"
+                  alt="مطبخ بواجهات خشبية وجزيرة فاتحة مع مقاعد خشبية"
+                  width="1400"
                   height="1000"
                   loading="lazy"
                 /></button
@@ -184,12 +187,13 @@
                     d="M12 20S3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12Z"
                   />
                 </svg></button
-              ><span class="image-tag">دفء الخشب</span>
+              ><span class="image-tag">دفء الخشب</span
+              ><span class="view-project">اكتشف التفاصيل</span>
             </div>
             <div class="card-caption">
               <div>
                 <h3><button data-detail="warm">دفء الجوز</button></h3>
-                <p>خزائن خشبية وأسطح حجرية متوازنة</p>
+                <p>ملمس طبيعي وتكوين هادئ</p>
               </div>
               <button
                 class="circle-button"
@@ -198,6 +202,14 @@
               >
                 +
               </button>
+            </div>
+            <div class="project-card-bottom">
+              <span>طابع طبيعي معاصر</span>
+              <div class="project-palette" aria-label="خشبي وحجري فاتح">
+                <span style="background: #8c6746"></span
+                ><span style="background: #e2ddd1"></span
+                ><span style="background: #37362f"></span>
+              </div>
             </div>
           </article>
           <article class="kitchen-card" data-category="light" data-id="light">
@@ -209,8 +221,8 @@
               >
                 <img
                   src="assets/kitchen-light.webp"
-                  alt="مطبخ فاتح مع سطح رخامي وإضاءة طبيعية"
-                  width="800"
+                  alt="مطبخ بدرجات فاتحة وجزيرة ذات سطح حجري"
+                  width="1400"
                   height="1000"
                   loading="lazy"
                 /></button
@@ -225,12 +237,13 @@
                     d="M12 20S3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12Z"
                   />
                 </svg></button
-              ><span class="image-tag">درجات فاتحة</span>
+              ><span class="image-tag">درجات فاتحة</span
+              ><span class="view-project">اكتشف التفاصيل</span>
             </div>
             <div class="card-caption">
               <div>
                 <h3><button data-detail="light">ضوء الصباح</button></h3>
-                <p>درجات هادئة وتفاصيل تبرز مع الضوء</p>
+                <p>درجات محايدة وخطوط متصلة</p>
               </div>
               <button
                 class="circle-button"
@@ -240,25 +253,33 @@
                 +
               </button>
             </div>
+            <div class="project-card-bottom">
+              <span>بساطة معاصرة</span>
+              <div class="project-palette" aria-label="كريمي وحجري">
+                <span style="background: #c8bdac"></span
+                ><span style="background: #e8e2d8"></span
+                ><span style="background: #777368"></span>
+              </div>
+            </div>
           </article>
           <article class="kitchen-card" data-category="dark" data-id="dark">
             <div class="card-image">
               <button
                 class="image-open"
                 data-detail="dark"
-                aria-label="عرض تفاصيل تصميم توازن معاصر"
+                aria-label="عرض تفاصيل تصميم الحجر الداكن"
               >
                 <img
                   src="assets/kitchen-dark.webp"
-                  alt="مطبخ معاصر يجمع الخامات الداكنة والحجر"
-                  width="800"
+                  alt="تفاصيل مطبخ داكن بعروق حجرية ظاهرة"
+                  width="1400"
                   height="1000"
                   loading="lazy"
                 /></button
               ><button
                 class="save-button"
                 data-save="dark"
-                aria-label="حفظ تصميم توازن معاصر"
+                aria-label="حفظ تصميم الحجر الداكن"
                 aria-pressed="false"
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -266,20 +287,179 @@
                     d="M12 20S3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12Z"
                   />
                 </svg></button
-              ><span class="image-tag">تباين جريء</span>
+              ><span class="image-tag">تباين جريء</span
+              ><span class="view-project">اكتشف التفاصيل</span>
             </div>
             <div class="card-caption">
               <div>
-                <h3><button data-detail="dark">توازن معاصر</button></h3>
-                <p>أسطح داكنة وتباين يحدد ملامح المساحة</p>
+                <h3><button data-detail="dark">الحجر الداكن</button></h3>
+                <p>حضور معماري وعروق حجرية</p>
               </div>
               <button
                 class="circle-button"
                 data-detail="dark"
-                aria-label="تفاصيل توازن معاصر"
+                aria-label="تفاصيل الحجر الداكن"
               >
                 +
               </button>
+            </div>
+            <div class="project-card-bottom">
+              <span>داكن معاصر</span>
+              <div class="project-palette" aria-label="فحمي وحجري داكن">
+                <span style="background: #252924"></span
+                ><span style="background: #5e6059"></span
+                ><span style="background: #a4a294"></span>
+              </div>
+            </div>
+          </article>
+          <article class="kitchen-card" data-category="warm" data-id="oak">
+            <div class="card-image">
+              <button
+                class="image-open"
+                data-detail="oak"
+                aria-label="عرض تفاصيل تصميم هدوء الخشب"
+              >
+                <img
+                  src="assets/project-oak.webp"
+                  alt="تصميم مطبخ يجمع الخشب والدرجات المحايدة"
+                  width="1400"
+                  height="1000"
+                  loading="lazy"
+                /></button
+              ><button
+                class="save-button"
+                data-save="oak"
+                aria-label="حفظ تصميم هدوء الخشب"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 20S3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12Z"
+                  />
+                </svg></button
+              ><span class="image-tag">دفء الخشب</span
+              ><span class="view-project">اكتشف التفاصيل</span>
+            </div>
+            <div class="card-caption">
+              <div>
+                <h3><button data-detail="oak">هدوء الخشب</button></h3>
+                <p>دفء الخامة وبساطة التفاصيل</p>
+              </div>
+              <button
+                class="circle-button"
+                data-detail="oak"
+                aria-label="تفاصيل هدوء الخشب"
+              >
+                +
+              </button>
+            </div>
+            <div class="project-card-bottom">
+              <span>خشبي معاصر</span>
+              <div class="project-palette" aria-label="خشبي ودرجات محايدة">
+                <span style="background: #b18b61"></span
+                ><span style="background: #e7dfd1"></span
+                ><span style="background: #47463e"></span>
+              </div>
+            </div>
+          </article>
+          <article class="kitchen-card" data-category="light" data-id="ivory">
+            <div class="card-image">
+              <button
+                class="image-open"
+                data-detail="ivory"
+                aria-label="عرض تفاصيل تصميم إيقاع الضوء"
+              >
+                <img
+                  src="assets/project-ivory.webp"
+                  alt="مطبخ مضيء بواجهات وأسطح فاتحة"
+                  width="1400"
+                  height="1000"
+                  loading="lazy"
+                /></button
+              ><button
+                class="save-button"
+                data-save="ivory"
+                aria-label="حفظ تصميم إيقاع الضوء"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 20S3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12Z"
+                  />
+                </svg></button
+              ><span class="image-tag">درجات فاتحة</span
+              ><span class="view-project">اكتشف التفاصيل</span>
+            </div>
+            <div class="card-caption">
+              <div>
+                <h3><button data-detail="ivory">إيقاع الضوء</button></h3>
+                <p>مساحة مضيئة بتفاصيل متزنة</p>
+              </div>
+              <button
+                class="circle-button"
+                data-detail="ivory"
+                aria-label="تفاصيل إيقاع الضوء"
+              >
+                +
+              </button>
+            </div>
+            <div class="project-card-bottom">
+              <span>فاتح وهادئ</span>
+              <div class="project-palette" aria-label="عاجي ودرجات فاتحة">
+                <span style="background: #eee8dd"></span
+                ><span style="background: #cfc7b8"></span
+                ><span style="background: #887c69"></span>
+              </div>
+            </div>
+          </article>
+          <article class="kitchen-card" data-category="dark" data-id="stone">
+            <div class="card-image">
+              <button
+                class="image-open"
+                data-detail="stone"
+                aria-label="عرض تفاصيل تصميم تباين متزن"
+              >
+                <img
+                  src="assets/project-stone.webp"
+                  alt="مطبخ معاصر بتباين بين الواجهات والأسطح"
+                  width="1400"
+                  height="1000"
+                  loading="lazy"
+                /></button
+              ><button
+                class="save-button"
+                data-save="stone"
+                aria-label="حفظ تصميم تباين متزن"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M12 20S3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12Z"
+                  />
+                </svg></button
+              ><span class="image-tag">تباين جريء</span
+              ><span class="view-project">اكتشف التفاصيل</span>
+            </div>
+            <div class="card-caption">
+              <div>
+                <h3><button data-detail="stone">تباين متزن</button></h3>
+                <p>واجهات خشبية وحجر داكن بتكوين متزن</p>
+              </div>
+              <button
+                class="circle-button"
+                data-detail="stone"
+                aria-label="تفاصيل تباين متزن"
+              >
+                +
+              </button>
+            </div>
+            <div class="project-card-bottom">
+              <span>تباين معاصر</span>
+              <div class="project-palette" aria-label="درجات عميقة ومحايدة">
+                <span style="background: #454943"></span
+                ><span style="background: #d4cfc4"></span
+                ><span style="background: #97866d"></span>
+              </div>
             </div>
           </article>
         </div>
@@ -480,6 +660,23 @@
         ><span>الرياض المملكة العربية السعودية</span>
       </div>
     </footer>
+    <button
+      class="whatsapp-float"
+      data-whatsapp
+      aria-label="التواصل عبر واتساب"
+    >
+      <span class="whatsapp-icon"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.4-4.8A8.5 8.5 0 1 1 20.5 11.6Z"
+          />
+          <path
+            d="M8 7.7c-.5.3-.8.8-.8 1.5 0 2.4 3.2 5.9 5.9 6.1.7.1 1.6-.4 1.9-1l.2-1-2.3-1.1-.8 1c-1.4-.5-2.6-1.6-3.2-3l.8-.8L8.8 7Z"
+          /></svg></span
+      ><span class="whatsapp-label"
+        >واتساب<small data-wa-soon>قريبًا</small></span
+      >
+    </button>
     <dialog
       id="detailDialog"
       class="detail-dialog"
@@ -490,14 +687,101 @@
         data-close-dialog
         aria-label="إغلاق التفاصيل"
       >
-        ×</button
-      ><img id="detailImage" src="assets/kitchen-warm.webp" alt="" />
-      <div class="detail-copy">
-        <p class="eyebrow">إلهام لمطبخك</p>
-        <h2 id="detailTitle"></h2>
-        <p id="detailDescription"></p>
-        <p class="gallery-note">مرجع بصري للاستلهام وليس مشروعًا منفذًا</p>
+        ×
+      </button>
+      <div class="detail-media">
+        <img id="detailImage" src="assets/kitchen-warm.webp" alt="" /><button
+          id="expandPhoto"
+          class="expand-photo"
+        >
+          عرض الصورة كاملة
+        </button>
       </div>
+      <div class="detail-copy">
+        <p class="eyebrow">مرجع تصميمي للاستلهام</p>
+        <h2 id="detailTitle" tabindex="-1"></h2>
+        <p id="detailDescription"></p>
+        <dl class="project-specs">
+          <div>
+            <dt>الطابع</dt>
+            <dd id="detailMood"></dd>
+          </div>
+          <div>
+            <dt>الألوان</dt>
+            <dd id="detailColors"></dd>
+          </div>
+          <div>
+            <dt>تفصيل لافت</dt>
+            <dd id="detailFeature"></dd>
+          </div>
+        </dl>
+        <div class="detail-actions">
+          <button class="button" data-whatsapp>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.4-4.8A8.5 8.5 0 1 1 20.5 11.6Z"
+              />
+              <path
+                d="M8 7.7c-.5.3-.8.8-.8 1.5 0 2.4 3.2 5.9 5.9 6.1.7.1 1.6-.4 1.9-1l.2-1-2.3-1.1-.8 1c-1.4-.5-2.6-1.6-3.2-3l.8-.8L8.8 7Z"
+              /></svg
+            ><span>استفسر عن التصميم</span
+            ><small data-wa-soon>قريبًا</small></button
+          ><button class="detail-save" id="detailSave" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 20S3 14 3 8a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12Z"
+              /></svg
+            ><span>حفظ التصميم</span>
+          </button>
+        </div>
+        <p class="gallery-note">
+          الصور مراجع للاستلهام وليست مشاريع منفّذة من فيوتشر كيت
+        </p>
+        <nav class="project-navigation" aria-label="تصفح التصاميم">
+          <button id="previousProject">التصميم السابق</button
+          ><span id="projectPosition" aria-live="polite"></span
+          ><button id="nextProject">التصميم التالي</button>
+        </nav>
+      </div>
+    </dialog>
+    <dialog
+      id="photoDialog"
+      class="photo-dialog"
+      aria-label="الصورة الكاملة للتصميم"
+    >
+      <button class="dialog-close" data-close-dialog aria-label="إغلاق الصورة">
+        ×</button
+      ><img id="fullPhoto" src="assets/kitchen-warm.webp" alt="" />
+    </dialog>
+    <dialog
+      id="whatsappDialog"
+      class="whatsapp-dialog"
+      aria-labelledby="whatsappTitle"
+    >
+      <button
+        class="dialog-close"
+        data-close-dialog
+        aria-label="إغلاق نافذة التواصل"
+      >
+        ×
+      </button>
+      <div class="contact-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.4-4.8A8.5 8.5 0 1 1 20.5 11.6Z"
+          />
+          <path
+            d="M8 7.7c-.5.3-.8.8-.8 1.5 0 2.4 3.2 5.9 5.9 6.1.7.1 1.6-.4 1.9-1l.2-1-2.3-1.1-.8 1c-1.4-.5-2.6-1.6-3.2-3l.8-.8L8.8 7Z"
+          />
+        </svg>
+      </div>
+      <p class="eyebrow">يسعدنا اهتمامك بفيوتشر كيت</p>
+      <h2 id="whatsappTitle">واتساب قريبًا</h2>
+      <p>
+        سيُتاح التواصل المباشر مع المعرض عبر واتساب قريبًا<br />يمكنك حفظ
+        التصاميم المفضلة لديك والعودة إليها لاحقًا
+      </p>
+      <button class="button" data-close-dialog>متابعة التصفح</button>
     </dialog>
     <dialog
       id="privacyDialog"
