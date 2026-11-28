@@ -1,4 +1,3 @@
-import { initPlanner } from "./planner.js?v=3";
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
 const key = "future-kit-favorites";
@@ -8,21 +7,18 @@ const designs = {
     image: "assets/kitchen-warm.webp",
     description:
       "تكوين يجمع الواجهات الخشبية والأسطح الحجرية الفاتحة مع إضاءة تبرز ملمس الخامة وتوازن درجاتها",
-    style: "natural",
   },
   light: {
     title: "ضوء الصباح",
     image: "assets/kitchen-light.webp",
     description:
       "درجات فاتحة وخطوط متصلة تمنح المساحة هدوءًا بصريًا وتبرز تناسق الواجهات مع العروق الحجرية والتفاصيل المعدنية",
-    style: "minimal",
   },
   dark: {
     title: "توازن معاصر",
     image: "assets/kitchen-dark.webp",
     description:
       "تباين مدروس بين الواجهات الداكنة والعروق الحجرية تكمّله إضاءة موجّهة توضح أسطح العمل وتمنح التصميم حضورًا متزنًا",
-    style: "signature",
   },
 };
 let saved;
@@ -38,9 +34,7 @@ try {
 }
 let filter = "all",
   onlySaved = false,
-  toastTimer,
-  selectedStyle = "natural",
-  materialStyle = "natural";
+  toastTimer;
 function toast(message) {
   $("#toast").textContent = message;
   $("#toast").classList.add("visible");
@@ -117,20 +111,6 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("click", (e) => {
   if (!e.target.closest(".site-header")) closeMenu();
 });
-function openPlanner(style) {
-  closeMenu();
-  initPlanner();
-  if (typeof style === "string")
-    window.dispatchEvent(
-      new CustomEvent("futurekit:prefill", { detail: { style } }),
-    );
-  $("#plannerDialog").showModal();
-}
-$$("[data-planner]").forEach((button) =>
-  button.addEventListener("click", () =>
-    openPlanner(button.closest(".material-copy") ? materialStyle : undefined),
-  ),
-);
 $$("[data-close-dialog]").forEach((button) =>
   button.addEventListener("click", () => button.closest("dialog").close()),
 );
@@ -151,7 +131,6 @@ $$("dialog").forEach((dialog) =>
 $$("[data-detail]").forEach((button) =>
   button.addEventListener("click", () => {
     const d = designs[button.dataset.detail];
-    selectedStyle = d.style;
     $("#detailTitle").textContent = d.title;
     $("#detailDescription").textContent = d.description;
     $("#detailImage").src = d.image;
@@ -159,10 +138,6 @@ $$("[data-detail]").forEach((button) =>
     $("#detailDialog").showModal();
   }),
 );
-$("#detailPlanner").addEventListener("click", () => {
-  $("#detailDialog").close();
-  openPlanner(selectedStyle);
-});
 const materials = {
   walnut: {
     title: "خشبي دافئ",
@@ -183,11 +158,6 @@ const materials = {
 $$("[data-material]").forEach((button) =>
   button.addEventListener("click", () => {
     const m = materials[button.dataset.material];
-    materialStyle = {
-      walnut: "natural",
-      cream: "minimal",
-      graphite: "signature",
-    }[button.dataset.material];
     $("#materialTitle").textContent = m.title;
     $("#materialText").textContent = m.text;
     $("#materialImage").src = m.image;
@@ -207,7 +177,6 @@ $("#clearData").addEventListener("click", () => {
     localStorage.removeItem("future-kit-planner-v1");
     saved.clear();
     renderGallery();
-    window.dispatchEvent(new Event("futurekit:reset"));
     $("#privacyStatus").textContent = "مُسحت اختياراتك المحفوظة من هذا المتصفح";
   } catch {
     $("#privacyStatus").textContent =

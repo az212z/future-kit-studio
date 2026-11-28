@@ -7,7 +7,7 @@
     <title>فيوتشر كيت للمطابخ في الرياض جمال التصميم وإتقان التفاصيل</title>
     <meta
       name="description"
-      content="فيوتشر كيت للمطابخ في الرياض تصاميم تراعي المساحة وتناسق الخامات وراحة الاستخدام استكشف الاتجاهات وجهّز تصوّر مطبخك مع المخطّط التفاعلي"
+      content="فيوتشر كيت للمطابخ في الرياض تصاميم تراعي المساحة وتناسق الخامات وراحة الاستخدام استكشف اتجاهات التصميم والخامات والتشطيبات"
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ar_SA" />
@@ -43,9 +43,8 @@
       type="font/ttf"
       crossorigin
     />
-    <link rel="stylesheet" href="styles.css?v=3" />
-    <link rel="stylesheet" href="planner.css?v=3" />
-    <script type="module" src="app.js?v=3"></script>
+    <link rel="stylesheet" href="styles.css?v=4" />
+    <script type="module" src="app.js?v=4"></script>
   </head>
   <body>
     <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -63,9 +62,7 @@
         ><a href="#services">رحلتك معنا</a><a href="#about">عن فيوتشر كيت</a>
       </nav>
       <div class="header-actions">
-        <button class="button small" data-planner>
-          خطّط مطبخك
-          <span class="mini-plus" aria-hidden="true">+</span></button
+        <a class="button small" href="#collection">استكشف المطابخ</a
         ><button
           class="menu-button"
           id="menuToggle"
@@ -100,12 +97,8 @@
             المظهر وراحة الاستخدام
           </p>
           <div class="hero-buttons">
-            <button class="button cream" data-planner>
-              ابدأ تخطيط مطبخك
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m16 3 5 5-12 12-6 1 1-6Z M13 6l5 5" />
-              </svg></button
-            ><a class="text-link light" href="#collection">استكشف المطابخ</a>
+            <a class="button cream" href="#collection">استكشف المطابخ</a
+            ><a class="text-link light" href="#materials">الخامات والتفاصيل</a>
           </div>
         </div>
         <div class="hero-footer">
@@ -357,9 +350,6 @@
           <p class="material-note">
             الألوان على الشاشة تقريبية تُعتمد الخامة النهائية بعد معاينة العيّنة
           </p>
-          <button class="text-link" data-planner>
-            أضف هذا الاتجاه إلى مخطّطك <span aria-hidden="true">+</span>
-          </button>
         </div>
       </section>
       <section class="services section" id="services">
@@ -408,81 +398,6 @@
           </article>
         </div>
       </section>
-      <section
-        class="planner-banner section"
-        aria-labelledby="bannerPlannerTitle"
-      >
-        <div class="planner-pitch">
-          <p class="eyebrow">مخطّط المطبخ</p>
-          <h2 id="bannerPlannerTitle">تصوّر واضح<br />لبداية مدروسة</h2>
-          <p>
-            حدّد أبعاد المساحة والطابع والأولويات<br />واحصل على ملخّص منظّم
-            يساعدك على مناقشة مشروعك
-          </p>
-          <button class="button cream" data-planner>
-            ابدأ تخطيط مطبخك <span aria-hidden="true">+</span></button
-          ><span class="planner-footnote"
-            >دون تسجيل مع إمكانية استكمال اختياراتك لاحقًا</span
-          >
-        </div>
-        <div class="blueprint" aria-hidden="true">
-          <div class="blueprint-top">
-            تصوّر أولي لمساحتك <span dir="ltr">4.20 × 3.60 m</span>
-          </div>
-          <svg viewBox="0 0 560 330">
-            <defs>
-              <pattern
-                id="grid"
-                width="20"
-                height="20"
-                patternUnits="userSpaceOnUse"
-              >
-                <path
-                  d="M20 0H0V20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width=".4"
-                />
-              </pattern>
-            </defs>
-            <rect
-              x="0"
-              y="0"
-              width="560"
-              height="330"
-              fill="url(#grid)"
-              opacity=".2"
-            />
-            <g stroke="currentColor" fill="none" stroke-width="1.5">
-              <path d="M80 280V60h400v220H355 M80 280h130" />
-              <path d="M85 65h390v55H140v155H85Z" />
-              <path
-                d="M200 65v55m65-55v55m65-55v55m65-55v55M85 175h55m-55 50h55"
-              />
-              <rect x="230" y="190" width="160" height="65" rx="2" />
-              <rect x="278" y="78" width="39" height="28" rx="5" />
-              <circle cx="170" cy="80" r="8" />
-              <circle cx="170" cy="104" r="8" />
-              <circle cx="188" cy="81" r="5" />
-              <circle cx="188" cy="102" r="5" />
-              <path d="M210 280v-65a65 65 0 0 1 65 65" stroke-dasharray="4 4" />
-              <path
-                d="M80 35h400m-400-6v12m400-12v12M510 60v220m-6-220h12m-12 220h12"
-                opacity=".5"
-              />
-            </g>
-            <g fill="currentColor">
-              <rect x="245" y="264" width="28" height="20" rx="8" />
-              <rect x="293" y="264" width="28" height="20" rx="8" />
-              <rect x="341" y="264" width="28" height="20" rx="8" />
-            </g>
-          </svg>
-          <div class="blueprint-bottom">
-            <span>توزيع يناسبك</span><span>خامات من اختيارك</span
-            ><span>ملخص قابل للتنزيل</span>
-          </div>
-        </div>
-      </section>
       <section class="about section" id="about">
         <div>
           <p class="eyebrow">فيوتشر كيت الرياض</p>
@@ -504,7 +419,7 @@
         <div>
           <p class="eyebrow">قبل أن تبدأ</p>
           <h2>إجابات قبل البداية</h2>
-          <p>معلومات تساعدك على التخطيط بثقة</p>
+          <p>معلومات تساعدك على اختيار مطبخك بثقة</p>
         </div>
         <div class="faq-list">
           <details>
@@ -525,9 +440,9 @@
           <details>
             <summary>كيف أختار توزيع المطبخ المناسب</summary>
             <p>
-              يعتمد التوزيع على شكل المساحة ومواقع الفتحات والتمديدات ويقدّم
-              المخطّط إرشادات أولية تساعد على ترتيب الخيارات مع ضرورة رفع
-              المقاسات ومراجعة المصمم قبل الاعتماد
+              يعتمد التوزيع على شكل المساحة ومواقع الفتحات والتمديدات وتُراجع
+              المقاسات ومسارات الحركة واحتياجات التخزين مع المصمم قبل اعتماد
+              التصميم
             </p>
           </details>
           <details>
@@ -538,24 +453,14 @@
               الاستشارة
             </p>
           </details>
-          <details>
-            <summary>هل يُرسل المخطّط طلبي إلى المحل</summary>
-            <p>
-              يحفظ المخطّط اختياراتك في متصفحك ويتيح تنزيل ملخّصها دون إرسال طلب
-              أو حجز موعد ويمكنك مشاركة الملخّص مع المعرض عند توفر قناة التواصل
-              المعتمدة
-            </p>
-          </details>
         </div>
       </section>
       <section class="closing section">
         <div>
-          <p>اجمع احتياجاتك في خطوات واضحة</p>
-          <h2>ابدأ بتصوّر واضح</h2>
+          <p>ألوان متناغمة وخامات تمنح المساحة طابعها</p>
+          <h2>تفاصيل تكمّل منزلك</h2>
         </div>
-        <button class="button" data-planner>
-          ابدأ تخطيط مطبخك <span aria-hidden="true">+</span>
-        </button>
+        <a class="button" href="#materials">استكشف الخامات</a>
       </section>
     </main>
     <footer class="site-footer">
@@ -575,12 +480,6 @@
         ><span>الرياض المملكة العربية السعودية</span>
       </div>
     </footer>
-    <dialog id="plannerDialog" class="planner-dialog" aria-label="مخطّط مطبخك">
-      <button class="dialog-close" data-close-dialog aria-label="إغلاق المخطّط">
-        ×
-      </button>
-      <div id="plannerRoot"></div>
-    </dialog>
     <dialog
       id="detailDialog"
       class="detail-dialog"
@@ -598,7 +497,6 @@
         <h2 id="detailTitle"></h2>
         <p id="detailDescription"></p>
         <p class="gallery-note">مرجع بصري للاستلهام وليس مشروعًا منفذًا</p>
-        <button class="button" id="detailPlanner">ابدأ تخطيط مطبخك</button>
       </div>
     </dialog>
     <dialog
@@ -615,14 +513,12 @@
       </button>
       <h2 id="privacyTitle">خصوصيتك</h2>
       <p>
-        تُحفظ تفضيلاتك وتصاميمك المفضلة وبيانات المخطّط في متصفحك على هذا الجهاز
-        فقط لا يرسل الموقع هذه الاختيارات إلى فيوتشر كيت ولا يستخدم أدوات
-        تحليلات أو ملفات تتبع إعلانية
+        تُحفظ تصاميمك المفضلة في متصفحك على هذا الجهاز فقط لا يرسل الموقع هذه
+        الاختيارات إلى فيوتشر كيت ولا يستخدم أدوات تحليلات أو ملفات تتبع إعلانية
       </p>
       <p>
         عند زيارة الموقع تتولى خدمة الاستضافة GitHub Pages معالجة بيانات الاتصال
-        اللازمة لتقديم الصفحة وفق سياسة GitHub تنزيل الملخص يحفظ نسخة على جهازك
-        وأنت تختار مع من تشاركها
+        اللازمة لتقديم الصفحة وفق سياسة GitHub
       </p>
       <button class="button" id="clearData">مسح اختياراتي المحفوظة</button>
       <p id="privacyStatus" role="status"></p>

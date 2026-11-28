@@ -608,64 +608,6 @@ h1 {
   font-size: 15px;
   color: var(--muted);
 }
-.planner-banner {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 8%;
-  background: var(--green);
-  color: var(--cream);
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-}
-.planner-banner .eyebrow {
-  color: #c6c6aa;
-}
-.planner-banner h2 {
-  font-size: 46px;
-  line-height: 1.4;
-  margin-bottom: 20px;
-}
-.planner-pitch > p:not(.eyebrow) {
-  color: #f4f1e7bb;
-  font-size: 16px;
-  margin-bottom: 28px;
-}
-.planner-footnote {
-  display: block;
-  font-size: 12px;
-  color: #f4f1e799;
-  margin-top: 15px;
-}
-.blueprint {
-  color: #d5c59f;
-  border: 1px solid #b6a37950;
-  padding: 25px;
-  transform: rotate(-3deg);
-  background: #174735;
-}
-.blueprint-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 12px;
-}
-.blueprint-top span {
-  font-family: Arial, sans-serif;
-}
-.blueprint > svg {
-  width: 100%;
-  height: auto;
-  margin: 25px 0;
-  stroke-width: 1;
-}
-.blueprint-bottom {
-  display: flex;
-  justify-content: space-between;
-  border-top: 1px solid #b6a37935;
-  padding-top: 18px;
-  font-size: 11px;
-}
 .about {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -904,18 +846,6 @@ body:has(dialog[open]) {
   .steps {
     gap: 22px;
   }
-  .planner-banner {
-    gap: 5%;
-  }
-  .planner-banner h2 {
-    font-size: 40px;
-  }
-  .blueprint {
-    padding: 15px;
-  }
-  .blueprint-bottom {
-    font-size: 10px;
-  }
 }
 @media (max-width: 800px) {
   .site-header {
@@ -1027,22 +957,6 @@ body:has(dialog[open]) {
   .steps {
     grid-template-columns: repeat(2, 1fr);
     gap: 35px;
-  }
-  .planner-banner {
-    grid-template-columns: 1fr;
-    gap: 50px;
-  }
-  .blueprint {
-    max-width: 560px;
-    width: 100%;
-    justify-self: center;
-    padding: 25px;
-  }
-  .blueprint-bottom {
-    font-size: 12px;
-  }
-  .planner-banner h2 {
-    font-size: 44px;
   }
   .about {
     gap: 7%;
@@ -1191,20 +1105,6 @@ body:has(dialog[open]) {
   .steps p {
     font-size: 14px;
   }
-  .planner-banner h2 {
-    font-size: 39px;
-  }
-  .blueprint {
-    padding: 15px;
-    transform: rotate(-2deg);
-  }
-  .blueprint-top {
-    font-size: 10px;
-  }
-  .blueprint-bottom {
-    font-size: 9px;
-    gap: 7px;
-  }
   .about {
     grid-template-columns: 1fr;
     gap: 25px;
@@ -1274,14 +1174,6 @@ body:has(dialog[open]) {
 @media (max-width: 540px) {
   .value-strip span {
     font-size: 12px;
-  }
-  .blueprint-top {
-    font-size: 12px;
-  }
-  .blueprint-bottom {
-    font-size: 12px;
-    flex-wrap: wrap;
-    gap: 8px 15px;
   }
   .gallery-note,
   .hero-footer,
@@ -1378,12 +1270,6 @@ h1 {
   font-size: 16px;
   line-height: 2;
 }
-.fk-plan .fk-plan__intro h2 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(24px, 3vw, 31px);
-  line-height: 1.9;
-}
 @media (max-width: 800px) {
   h1 {
     font-size: 51px;
@@ -1440,9 +1326,6 @@ h1 {
     font-size: 15px;
     line-height: 2;
   }
-  .planner-banner h2 {
-    font-size: 31px;
-  }
   .closing h2 {
     font-size: 28px;
   }
@@ -1454,10 +1337,6 @@ h1 {
   }
   .faq-list summary {
     font-size: 17px;
-    line-height: 1.9;
-  }
-  .fk-plan .fk-plan__intro h2 {
-    font-size: 24px;
     line-height: 1.9;
   }
 }
